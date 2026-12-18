@@ -1,17 +1,24 @@
-# todo_app
+# To-Do List App
 
-A new Flutter project.
+A simple to-do app built with Flutter for Assignment 1.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Add tasks with a title and optional description
+- New tasks appear at the top
+- Tap the circle to mark a task as done
+- Tap a task to see its details
+  
 
-A few resources to get you started if this is your first Flutter project:
+## Built with
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Flutter, Riverpod (state management), GoRouter (navigation)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Notes
+
+I used AI help for the animated pen button.
+
+## Run it
+
+    flutter pub get
+    flutter run
