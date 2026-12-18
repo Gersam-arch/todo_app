@@ -4,6 +4,14 @@ import '../models/todo.dart';
 class TodoNotifier extends Notifier<List<Todo>> {
   @override
   List<Todo> build() => []; // starts as an empty list
+  
+  void clearCompleted() {
+  state = state.where((t) => !t.isCompleted).toList();
+  }
+
+  void completeAll() {
+  state = [for (final t in state) t.copyWith(isCompleted: true)];
+  }
 
   void addTodo(String title, String? description) {
     final todo = Todo(

@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/router.dart';
+import 'app/theme.dart';
+import 'package:flutter/services.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setSystemUIOverlayStyle(AppTheme.overlay);
   runApp(const ProviderScope(child: MyApp()));
 }
 
@@ -14,10 +18,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'To-Do App',
       routerConfig: router,
-      theme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        useMaterial3: true,
-      ),
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
     );
   }
 }

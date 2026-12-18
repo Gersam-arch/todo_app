@@ -34,21 +34,21 @@ class _AddTodoScreenState extends ConsumerState<AddTodoScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('New To-Do')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
+Widget build(BuildContext context) {
+  return Scaffold(
+    appBar: AppBar(title: const Text('New Task')),
+    body: SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
         child: Form(
           key: _formKey,
           child: Column(
             children: [
               TextFormField(
                 controller: _titleController,
-                decoration: const InputDecoration(
-                  labelText: 'Title *',
-                  border: OutlineInputBorder(),
-                ),
+                autofocus: true,
+                textInputAction: TextInputAction.next,
+                decoration: const InputDecoration(hintText: 'Task title'),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Title is required';
@@ -56,27 +56,24 @@ class _AddTodoScreenState extends ConsumerState<AddTodoScreen> {
                   return null;
                 },
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               TextFormField(
                 controller: _descriptionController,
-                maxLines: 4,
+                maxLines: 5,
                 decoration: const InputDecoration(
-                  labelText: 'Description (optional)',
-                  border: OutlineInputBorder(),
+                  hintText: 'Description (optional)',
                 ),
               ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: _save,
-                  child: const Text('Save'),
-                ),
+              const Spacer(),
+              FilledButton(
+                onPressed: _save,
+                child: const Text('Add Task'),
               ),
             ],
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 }

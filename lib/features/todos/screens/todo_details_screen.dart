@@ -1,3 +1,4 @@
+import '../../../app/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/todo_provider.dart';
@@ -20,27 +21,54 @@ class TodoDetailsScreen extends ConsumerWidget {
 
     final todo = matches.first;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Details')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(todo.title,
-                style: Theme.of(context).textTheme.headlineMedium),
-            const SizedBox(height: 8),
-            Text(todo.isCompleted ? 'Completed ✅' : 'Not completed'),
-            const SizedBox(height: 16),
-            Text(
-              (todo.description == null || todo.description!.isEmpty)
-                  ? 'No description provided.'
-                  : todo.description!,
-              style: Theme.of(context).textTheme.bodyLarge,
+return Scaffold(
+  appBar: AppBar(),
+  body: SafeArea(
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: todo.isCompleted ? AppTheme.ink : Colors.white,
+              borderRadius: BorderRadius.circular(20),
             ),
-          ],
-        ),
+            child: Text(
+              todo.isCompleted ? 'Completed' : 'In progress',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: todo.isCompleted ? Colors.white : AppTheme.muted,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            todo.title,
+            style: const TextStyle(
+              fontSize: 30,
+              fontWeight: FontWeight.w700,
+              color: AppTheme.ink,
+              height: 1.2,
+            ),
+          ),
+          const SizedBox(height: 20),
+          Text(
+            (todo.description == null || todo.description!.isEmpty)
+                ? 'No description provided.'
+                : todo.description!,
+            style: const TextStyle(
+              fontSize: 16,
+              height: 1.5,
+              color: Color(0xFF555555),
+            ),
+          ),
+        ],
       ),
-    );
+    ),
+  ),
+);
   }
 }
